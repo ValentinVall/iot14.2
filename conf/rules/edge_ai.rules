@@ -1,0 +1,115 @@
+import java.time.ZonedDateTime
+
+var ZonedDateTime lastAnomalyNotification = null
+var String lastAnomalyFingerprint = ""
+
+rule "Edge AI bootstrap on startup"
+when
+    System started
+then
+    AI_System_Status.postUpdate("BOOTSTRAP")
+
+    val String seedResult = executeCommandLine(
+        Duration.ofSeconds(20),
+        "python3",
+        "/openhab/conf/scripts/edge_dataset.py",
+        "seed"
+    )
+
+    val String trainResult = executeCommandLine(
+        Duration.ofSeconds(45),
+        "python3",
+        "/openhab/conf/scripts/edge_train.py",
+        "train"
+    )
+
+    logInfo("EdgeAI", "Seed result: " + seedResult)
+    logInfo("EdgeAI", "Train result: " + trainResult)
+
+    if (trainResult !== null && trainResult.contains("\"version\"")) {
+        AI_Model_Version.postUpdate(transform("JSONPATH", "$.version", trainResult))
+        AI_Model_Precision.postUpdate(transform("JSONPATH", "$.precision", trainResult))
+        AI_Model_Recall.postUpdate(transform("JSONPATH", "$.recall", trainResult))
+        AI_Last_Training.postUpdate(transform("JSONPATH", "$.trained_at", trainResult))
+        AI_System_Status.postUpdate("MODEL_READY")
+    } else {
+        AI_System_Status.postUpdate("TRAINING_ERROR")
+    }
+end
+
+rule "Edge AI inference on telemetry update"
+when
+    Member of gTelemetry changed
+then
+    if (Temperature_Sensor.state == NULL || Humidity_Sensor.state == NULL || Power_Sensor.state == NULL) return
+    if (Temperature_Sensor.state.toString == "NULL" || Humidity_Sensor.state.toString == "NULL" || Power_Sensor.state.toString == "NULL") return
+    if (Temperature_Sensor.state.toString == "UNDEF" || Humidity_Sensor.state.toString == "UNDEF" || Power_Sensor.state.toString == "UNDEF") return
+
+    val String timestamp = now.toString
+
+    executeCommandLine(
+        Duration.ofSeconds(10),
+        "python3",
+        "/openhab/conf/scripts/edge_dataset.py",
+        "append",
+        timestamp,
+        Temperature_Sensor.state.toString,
+        Humidity_Sensor.state.toString,
+        Power_Sensor.state.toString
+    )
+
+    val String result = executeCommandLine(
+        Duration.ofSeconds(10),
+        "python3",
+        "/openhab/conf/scripts/edge_infer.py",
+        timestamp,
+        Temperature_Sensor.state.toString,
+        Humidity_Sensor.state.toString,
+        Power_Sensor.state.toString
+    )
+
+    if (result !== null && result.contains("\"severity\"")) {
+        AI_Combined_Score.postUpdate(transform("JSONPATH", "$.score", result))
+        AI_Warn_Threshold.postUpdate(transform("JSONPATH", "$.warn_threshold", result))
+        AI_Alert_Threshold.postUpdate(transform("JSONPATH", "$.alert_threshold", result))
+        AI_Severity.postUpdate(transform("JSONPATH", "$.severity", result))
+        AI_Explanation.postUpdate(transform("JSONPATH", "$.explanation", result))
+        AI_Model_Version.postUpdate(transform("JSONPATH", "$.model_version", result))
+
+        if (transform("JSONPATH", "$.drift", result) == "true") {
+            AI_Drift_Status.postUpdate("DRIFT")
+        } else {
+            AI_Drift_Status.postUpdate("STABLE")
+        }
+
+        if (transform("JSONPATH", "$.anomaly", result) == "true") {
+            AI_Anomaly_Alert.postUpdate(ON)
+        } else {
+            AI_Anomaly_Alert.postUpdate(OFF)
+            AI_Last_Event.postUpdate("No anomaly at " + now.toLocalTime.toString)
+        }
+
+        AI_System_Status.postUpdate("INFERENCE_OK")
+    } else {
+        AI_System_Status.postUpdate("INFERENCE_ERROR")
+        logError("EdgeAI", "Inference returned invalid payload: " + result)
+    }
+end
+
+rule "Edge AI deduplicate anomaly alerts"
+when
+    Item AI_Anomaly_Alert changed to ON
+then
+    val String fingerprint = AI_Severity.state.toString + "|" + AI_Explanation.state.toString
+
+    if (lastAnomalyNotification !== null && lastAnomalyNotification.plusMinutes(15).isAfter(now) && fingerprint == lastAnomalyFingerprint) {
+        logInfo("EdgeAI", "Suppressed duplicate anomaly alert: " + fingerprint)
+        return
+    }
+
+    lastAnomalyNotification = now
+    lastAnomalyFingerprint = fingerprint
+
+    AI_Last_Event.postUpdate("Alert " + AI_Severity.state.toString + " at " + now.toString)
+    logWarn("EdgeAI", "Anomaly detected: " + AI_Explanation.state.toString)
+end

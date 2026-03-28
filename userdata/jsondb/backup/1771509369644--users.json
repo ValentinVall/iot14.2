@@ -1,0 +1,316 @@
+{
+  "Mira": {
+    "class": "org.openhab.core.auth.ManagedUser",
+    "value": {
+      "name": "Mira",
+      "passwordHash": "7Af6yuwZFLktMIgoRfgEySO/3JnERXZGd1KQi9b3lAvCIQRUhWFFpFWwQBXlmIX3Epy8QCFaQd3ngaGq5vD3/A\u003d\u003d",
+      "passwordSalt": "SD1KupLTqGHIYDNmD/fl2bUWd5htTIM2XEojXW/YPsvT/qjJYAJxWrhI+IuWigRGZgL0iTLaoEhiQEa5pePnrA\u003d\u003d",
+      "roles": [
+        "administrator"
+      ],
+      "sessions": [
+        {
+          "sessionId": "048e35a4-3d2f-4d2f-b509-029b7bb457cd",
+          "refreshToken": "2915f98ed6c24d878b5ffc1cd9714e45",
+          "createdTime": "Feb 11, 2026, 1:10:34 PM",
+          "lastRefreshTime": "Feb 11, 2026, 1:51:58 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "4724da50-595e-4d51-ba96-6d3de55e1493",
+          "refreshToken": "5f322dd0d36d420fbb188936ab7ad62c",
+          "createdTime": "Feb 14, 2026, 3:23:03 PM",
+          "lastRefreshTime": "Feb 14, 2026, 3:23:03 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "49e872de-15a6-4210-9dc0-db26f4f52fde",
+          "refreshToken": "b06f0a1359be42eaa913ffbeaf1e55f3",
+          "createdTime": "Feb 14, 2026, 3:41:45 PM",
+          "lastRefreshTime": "Feb 14, 2026, 3:48:28 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "bdfd06af-2e10-449a-8d59-f8f2c35db6a2",
+          "refreshToken": "a0f4d8ddb34848c2a52d03a2d1b5f3c7",
+          "createdTime": "Feb 14, 2026, 3:51:19 PM",
+          "lastRefreshTime": "Feb 14, 2026, 3:51:19 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "ecfbbfbd-c065-40a4-81ad-e3942928f64a",
+          "refreshToken": "1add413b05384c47b931c36883af65f1",
+          "createdTime": "Feb 14, 2026, 3:58:38 PM",
+          "lastRefreshTime": "Feb 14, 2026, 4:01:59 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "8bd56082-6246-40c2-8ad7-17ee5407a8ea",
+          "refreshToken": "c7e9cd07f0a64374a6a88d3c6abce6d8",
+          "createdTime": "Feb 14, 2026, 4:04:08 PM",
+          "lastRefreshTime": "Feb 14, 2026, 5:02:47 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "eccbfa45-b69c-4755-8182-e885f9172863",
+          "refreshToken": "d413904e05ce485895b503d50a496e29",
+          "createdTime": "Feb 14, 2026, 5:06:14 PM",
+          "lastRefreshTime": "Feb 14, 2026, 6:32:30 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "da36ef58-d897-4f9e-9131-b1ef19e5ff65",
+          "refreshToken": "0d11c8d75a2b4fff90b94d7fee51cc3b",
+          "createdTime": "Feb 14, 2026, 6:38:41 PM",
+          "lastRefreshTime": "Feb 14, 2026, 7:35:42 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "f298cbcd-7f7a-4547-a487-5803fff2745d",
+          "refreshToken": "09fe5a9a16424dfdb99e5f28ffc27408",
+          "createdTime": "Feb 16, 2026, 11:42:13 AM",
+          "lastRefreshTime": "Feb 16, 2026, 12:05:20 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "34fbdad6-f108-4968-b0dd-7e822d25ea24",
+          "refreshToken": "6699a8fe16cf4a67ba6fc3ea3e4c9d7b",
+          "createdTime": "Feb 16, 2026, 12:45:21 PM",
+          "lastRefreshTime": "Feb 16, 2026, 12:45:24 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "1203d3c3-f384-4f1d-87fa-0e6ea1ebea90",
+          "refreshToken": "3dd3497569ec4ca7920f8ff9c7c06ca7",
+          "createdTime": "Feb 16, 2026, 12:47:43 PM",
+          "lastRefreshTime": "Feb 16, 2026, 12:59:23 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "3389f385-2e15-4538-bf1e-313a6e64c1ae",
+          "refreshToken": "1b5816002bae48ef80f32dcea7143f6d",
+          "createdTime": "Feb 16, 2026, 1:02:11 PM",
+          "lastRefreshTime": "Feb 16, 2026, 1:31:02 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "00b02e67-6523-474b-bbca-46a715aa011d",
+          "refreshToken": "62a8f6dd3f544d898ce4c252ff84cf2b",
+          "createdTime": "Feb 17, 2026, 12:12:26 PM",
+          "lastRefreshTime": "Feb 17, 2026, 12:12:56 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "316c60c6-c424-42a3-bf0b-83220bd1f80f",
+          "refreshToken": "6cf46b630dd54d07888d059cd7cefbb6",
+          "createdTime": "Feb 17, 2026, 12:32:39 PM",
+          "lastRefreshTime": "Feb 17, 2026, 12:39:45 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "e9069c36-f521-41ea-838b-bcb52ccc22b9",
+          "refreshToken": "ac717a7ae2c747fda96e927eb68bed5b",
+          "createdTime": "Feb 17, 2026, 12:44:05 PM",
+          "lastRefreshTime": "Feb 17, 2026, 12:44:05 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "39476553-347d-4d9c-b074-d5b62b74a85a",
+          "refreshToken": "dfe455d3d5a845bfbda2b2350d9188cb",
+          "createdTime": "Feb 17, 2026, 12:48:22 PM",
+          "lastRefreshTime": "Feb 17, 2026, 1:17:14 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "1abc6dc1-74f4-4fe3-b301-e1e1ec31a1ea",
+          "refreshToken": "78daed705198437b9dfc9d4ff346b75a",
+          "createdTime": "Feb 17, 2026, 1:23:33 PM",
+          "lastRefreshTime": "Feb 17, 2026, 1:23:33 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "4b183561-2755-443a-935a-9b9fc7b3a977",
+          "refreshToken": "e16c7c24391a4ae188db3b9e84f69c55",
+          "createdTime": "Feb 17, 2026, 1:40:27 PM",
+          "lastRefreshTime": "Feb 17, 2026, 4:11:52 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "ba0980f8-e49e-407b-b0d5-5b7730465f26",
+          "refreshToken": "ad0e9fc20c1a40a4bd03e5c4e58919e1",
+          "createdTime": "Feb 17, 2026, 4:28:02 PM",
+          "lastRefreshTime": "Feb 17, 2026, 4:35:53 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "bd41b1e3-48a7-4480-a959-0ca06555762d",
+          "refreshToken": "135576570bc14efe9802c06f95211059",
+          "createdTime": "Feb 18, 2026, 3:41:05 PM",
+          "lastRefreshTime": "Feb 18, 2026, 3:46:18 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "fb14fe76-87b8-4568-806f-7bc8cebad56d",
+          "refreshToken": "75cc31f9a6684c65a5bdafb09b4eefd6",
+          "createdTime": "Feb 18, 2026, 4:00:44 PM",
+          "lastRefreshTime": "Feb 18, 2026, 4:00:44 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "e0e4d124-6b70-4e1d-8995-1a4e9b346af0",
+          "refreshToken": "425f015d5f7b4ff483ee4a5cafe22c00",
+          "createdTime": "Feb 18, 2026, 4:07:30 PM",
+          "lastRefreshTime": "Feb 18, 2026, 4:07:30 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "9c3cef94-d902-461a-be2d-e2329066474a",
+          "refreshToken": "02b0d4fdad84449da7f91a7ee123fb1e",
+          "createdTime": "Feb 18, 2026, 4:11:40 PM",
+          "lastRefreshTime": "Feb 18, 2026, 4:11:40 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "94b05a8a-104c-4816-baf2-04bc15eafb7a",
+          "refreshToken": "9aba73bece5445409d1ac7db24ca98f5",
+          "createdTime": "Feb 18, 2026, 4:22:37 PM",
+          "lastRefreshTime": "Feb 18, 2026, 4:22:37 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "89d00c03-72c4-41dd-8328-07a46b6db2de",
+          "refreshToken": "918804e675b741afaedc4d0b9703ee6c",
+          "createdTime": "Feb 18, 2026, 4:26:38 PM",
+          "lastRefreshTime": "Feb 18, 2026, 4:38:59 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "2acd4355-d955-47d5-98e8-ce386d2c6892",
+          "refreshToken": "97eaacdcc49c40fa966bfc7496756d06",
+          "createdTime": "Feb 18, 2026, 4:45:09 PM",
+          "lastRefreshTime": "Feb 18, 2026, 5:00:48 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "ce73eaa0-4ae5-4f60-9ab1-ffe71ee5cb50",
+          "refreshToken": "272630bb1c574fd8a55e97251e4ee474",
+          "createdTime": "Feb 18, 2026, 5:20:50 PM",
+          "lastRefreshTime": "Feb 18, 2026, 6:09:11 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "0adb0f96-2a04-49f3-886a-865f60eb9e92",
+          "refreshToken": "72a4e0febacc4f9d82edaf8353ae7be9",
+          "createdTime": "Feb 18, 2026, 7:57:56 PM",
+          "lastRefreshTime": "Feb 18, 2026, 8:59:03 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "33300daa-a7ab-4ea3-a6b2-fb9152fa1dd8",
+          "refreshToken": "a8a82719853f4593801503637a9957e8",
+          "createdTime": "Feb 19, 2026, 3:23:54 PM",
+          "lastRefreshTime": "Feb 19, 2026, 3:28:57 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        },
+        {
+          "sessionId": "48e2824b-5698-4647-94ee-67bd088495ed",
+          "refreshToken": "9f5da0874adc4f78a3baa714ba1158ab",
+          "createdTime": "Feb 19, 2026, 3:34:39 PM",
+          "lastRefreshTime": "Feb 19, 2026, 3:56:09 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        }
+      ],
+      "apiTokens": []
+    }
+  }
+}

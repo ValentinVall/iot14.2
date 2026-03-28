@@ -1,0 +1,35 @@
+rule "Edge AI simulation scenario"
+when
+    Item Start_Simulation received command ON
+then
+    logInfo("EdgeAI-Sim", "Starting multi-sensor simulation")
+
+    Temperature_Sensor.sendCommand(21.8)
+    Humidity_Sensor.sendCommand(46.0)
+    Power_Sensor.sendCommand(290)
+    Thread::sleep(4000)
+
+    Temperature_Sensor.sendCommand(22.4)
+    Humidity_Sensor.sendCommand(47.2)
+    Power_Sensor.sendCommand(305)
+    Thread::sleep(4000)
+
+    Temperature_Sensor.sendCommand(23.1)
+    Humidity_Sensor.sendCommand(49.0)
+    Power_Sensor.sendCommand(330)
+    Thread::sleep(4000)
+
+    logWarn("EdgeAI-Sim", "Injecting correlated anomaly")
+    Temperature_Sensor.sendCommand(31.7)
+    Humidity_Sensor.sendCommand(76.0)
+    Power_Sensor.sendCommand(690)
+    Thread::sleep(6000)
+
+    Temperature_Sensor.sendCommand(22.0)
+    Humidity_Sensor.sendCommand(47.5)
+    Power_Sensor.sendCommand(298)
+    Thread::sleep(4000)
+
+    Start_Simulation.postUpdate(OFF)
+    logInfo("EdgeAI-Sim", "Simulation finished")
+end

@@ -1,0 +1,15 @@
+Strategies {
+    everyMinute : "0 * * * * ?"
+    everyFiveMinutes : "0 0/5 * * * ?"
+}
+
+Items {
+    Temperature_Sensor : strategy = everyUpdate, everyMinute, restoreOnStartup
+    Humidity_Sensor : strategy = everyUpdate, everyMinute, restoreOnStartup
+    Power_Sensor : strategy = everyUpdate, everyMinute, restoreOnStartup
+    AI_Combined_Score : strategy = everyUpdate, everyMinute, restoreOnStartup
+    AI_Warn_Threshold : strategy = everyUpdate, everyFiveMinutes, restoreOnStartup
+    AI_Alert_Threshold : strategy = everyUpdate, everyFiveMinutes, restoreOnStartup
+    AI_Model_Precision : strategy = everyUpdate, everyFiveMinutes, restoreOnStartup
+    AI_Model_Recall : strategy = everyUpdate, everyFiveMinutes, restoreOnStartup
+}

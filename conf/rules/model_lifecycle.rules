@@ -1,0 +1,55 @@
+rule "Scheduled nightly Edge AI retraining"
+when
+    Time cron "0 15 3 * * ?"
+then
+    AI_System_Status.postUpdate("TRAINING")
+
+    val String result = executeCommandLine(
+        Duration.ofSeconds(45),
+        "python3",
+        "/openhab/conf/scripts/edge_train.py",
+        "train"
+    )
+
+    if (result !== null && result.contains("\"version\"")) {
+        AI_Model_Version.postUpdate(transform("JSONPATH", "$.version", result))
+        AI_Model_Precision.postUpdate(transform("JSONPATH", "$.precision", result))
+        AI_Model_Recall.postUpdate(transform("JSONPATH", "$.recall", result))
+        AI_Last_Training.postUpdate(transform("JSONPATH", "$.trained_at", result))
+        AI_Last_Event.postUpdate("Scheduled retraining finished")
+        AI_System_Status.postUpdate("MODEL_READY")
+    } else {
+        AI_Last_Event.postUpdate("Scheduled retraining failed")
+        AI_System_Status.postUpdate("TRAINING_ERROR")
+        logError("EdgeAI", "Scheduled retraining returned invalid payload: " + result)
+    }
+end
+
+rule "Manual Edge AI retraining"
+when
+    Item Train_Model_Now received command ON
+then
+    AI_System_Status.postUpdate("TRAINING")
+
+    val String result = executeCommandLine(
+        Duration.ofSeconds(45),
+        "python3",
+        "/openhab/conf/scripts/edge_train.py",
+        "train"
+    )
+
+    if (result !== null && result.contains("\"version\"")) {
+        AI_Model_Version.postUpdate(transform("JSONPATH", "$.version", result))
+        AI_Model_Precision.postUpdate(transform("JSONPATH", "$.precision", result))
+        AI_Model_Recall.postUpdate(transform("JSONPATH", "$.recall", result))
+        AI_Last_Training.postUpdate(transform("JSONPATH", "$.trained_at", result))
+        AI_Last_Event.postUpdate("Manual retraining finished")
+        AI_System_Status.postUpdate("MODEL_READY")
+    } else {
+        AI_Last_Event.postUpdate("Manual retraining failed")
+        AI_System_Status.postUpdate("TRAINING_ERROR")
+        logError("EdgeAI", "Manual retraining returned invalid payload: " + result)
+    }
+
+    Train_Model_Now.postUpdate(OFF)
+end

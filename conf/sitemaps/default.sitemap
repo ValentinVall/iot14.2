@@ -1,0 +1,36 @@
+sitemap default label="Edge AI Anomaly Detection"
+{
+    Frame label="Live telemetry" {
+        Text item=Temperature_Sensor
+        Text item=Humidity_Sensor
+        Text item=Power_Sensor
+    }
+
+    Frame label="Anomaly analytics" {
+        Text item=AI_Combined_Score
+        Text item=AI_Warn_Threshold
+        Text item=AI_Alert_Threshold
+        Text item=AI_Severity
+        Switch item=AI_Anomaly_Alert
+        Text item=AI_Drift_Status
+        Text item=AI_Explanation
+    }
+
+    Frame label="Model lifecycle" {
+        Text item=AI_Model_Version
+        Text item=AI_Model_Precision
+        Text item=AI_Model_Recall
+        Text item=AI_Last_Training
+        Text item=AI_System_Status
+        Text item=AI_Last_Event
+        Switch item=Train_Model_Now mappings=[ON="Train"]
+        Switch item=Start_Simulation mappings=[ON="Run demo"]
+    }
+
+    Frame label="Charts" {
+        Chart item=Temperature_Sensor period=D refresh=60000
+        Chart item=Humidity_Sensor period=D refresh=60000
+        Chart item=Power_Sensor period=D refresh=60000
+        Chart item=AI_Combined_Score period=D refresh=60000
+    }
+}

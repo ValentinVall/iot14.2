@@ -1,0 +1,23 @@
+Group gTelemetry "Telemetry"
+Group gEdgeAI "Edge AI"
+
+Number Temperature_Sensor "Temperature [%.1f C]" <temperature> (gTelemetry)
+Number Humidity_Sensor "Humidity [%.1f %%]" <humidity> (gTelemetry)
+Number Power_Sensor "Power [%.0f W]" <energy> (gTelemetry)
+
+Switch AI_Anomaly_Alert "Anomaly alert" <alarm> (gEdgeAI)
+Number AI_Combined_Score "Combined score [%.2f]" <qualityofservice> (gEdgeAI)
+Number AI_Warn_Threshold "Warn threshold [%.2f]" <linechart> (gEdgeAI)
+Number AI_Alert_Threshold "Alert threshold [%.2f]" <linechart> (gEdgeAI)
+String AI_Severity "Severity [%s]" <warning> (gEdgeAI)
+String AI_Explanation "Explanation [%s]" <text> (gEdgeAI)
+String AI_Drift_Status "Drift status [%s]" <text> (gEdgeAI)
+String AI_Model_Version "Model version [%s]" <settings> (gEdgeAI)
+Number AI_Model_Precision "Synthetic precision [%.2f]" <qualityofservice> (gEdgeAI)
+Number AI_Model_Recall "Synthetic recall [%.2f]" <qualityofservice> (gEdgeAI)
+String AI_Last_Training "Last training [%s]" <time> (gEdgeAI)
+String AI_Last_Event "Last event [%s]" <text> (gEdgeAI)
+String AI_System_Status "System status [%s]" <shield> (gEdgeAI)
+
+Switch Train_Model_Now "Train model now" <settings>
+Switch Start_Simulation "Run anomaly simulation" <play>
